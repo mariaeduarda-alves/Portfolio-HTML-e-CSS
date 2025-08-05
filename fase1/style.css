@@ -1,0 +1,135 @@
+/* 1. Reset básico */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que padding e border sejam incluídos no width/height */
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background-color: #D6D6D6;
+    display: flex; /* Para centralizar o main */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente (se o main não for 100% da altura) */
+    min-height: 100vh; /* Garante que o body ocupe a altura total da viewport */
+    color: #333;
+    line-height: 1.6; /* Espaçamento entre linhas padrão */
+}
+
+/* 2. Estilo de "caixa" principal (perfil) */
+.perfil {
+    background-color: #ffff; /* Fundo branco para a caixa */
+    width: 90%; /* Largura da caixa, ajuste conforme necessário */
+    max-width: 960px; /* Largura máxima para telas maiores */
+    padding: 40px; /* Espaçamento interno */
+    border-radius: 8px; /* Cantos arredondados */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    display: flex; /* Habilita flexbox para criar as colunas */
+    gap: 40px; /* Espaçamento entre as colunas */
+    flex-wrap: wrap; /* Permite que as colunas quebrem para a linha de baixo em telas pequenas */
+    justify-content: center; /* Centraliza as colunas se elas não ocuparem toda a largura */
+}
+
+/* 3. Estilo da Coluna da Esquerda (info-perfil) */
+.info-perfil {
+    flex: 1; /* Permite que o item cresça e ocupe o espaço disponível */
+    min-width: 280px; /* Largura mínima para essa coluna, para não ficar muito estreita */
+    text-align: center; /* Centraliza o texto e a imagem */
+    display: flex; /* Para organizar verticalmente a foto, nome, etc. */
+    flex-direction: column;
+    align-items: center; /* Centraliza os itens verticalmente */
+}
+
+.info-perfil img {
+    width: 150px; /* Tamanho da iamgem de perfil */
+    height: 150px;
+    border-radius: 50%; /* Transforma a imagem em um círculo */
+    object-fit: cover; /* Garante que a imagem preencha o círculo sem distorcer */
+    margin-bottom: 20px; 
+    border: 2px solid #ddd; /* Uma pequena borda para destacar */
+}
+
+.info-perfil h1 {
+    font-size: 2.2em; /* Tamanho da fonte para o nome*/
+    color: #333;
+    margin-bottom: 5px;
+    font-family: 'Georgia', serif;
+}
+
+.info-perfil .profissao { /* Usando a nova classe para profissão */
+    font-family: 'Aboreto', cursive; /* A fonte específica Aboreto aqui */
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 30px; /* Espaçamento antes dos links sociais */
+}
+
+.info-perfil .social-links ul {
+    list-style: none; /* Remove os marcadores de lista */
+    display: flex; /* Alinha os ícones lado a lado */
+    gap: 20px; /* Espaçamento entre os ícones */
+    margin-top: 20px; /* Espaçamento do topo */
+}
+
+.social-links ul li a {
+    display: block; /* Para o link ocupar todo o espaço do ícone */
+}
+
+.social-links ul li img {
+    width: 30px; /* Tamanho dos ícones sociais*/
+    height: 30px;
+    margin-bottom: 0; /* Zera margem de imagem que herdou do .info-perfil img */
+    border-radius: 0; /* Zera border-radius de iamgem que herdou */
+    transition: transform 0.2s ease-in-out; /* Adiciona uma transição suave para o hover */
+}
+
+.social-links ul li img:hover {
+    transform: translateY(-5px); /* Efeito de subir no hover */
+}
+
+/* 4. Estilo da Coluna da Direita (detalhes-pessoais) */
+
+.detalhes-pessoais {
+    flex: 2; /* Permite que essa coluna ocupe mais espaço (ex: o dobro de outra) */
+    min-width: 350px; /* Largura mínima para essa coluna */
+}
+
+.detalhes-pessoais .biografia,
+.detalhes-pessoais .hobbies {
+    margin-bottom: 30px; /* Espaçamento entre as seções de biografia e hobbies */
+}
+
+.detalhes-pessoais h2 {
+    font-family: 'Aboreto', cursive;
+    font-size: 1.5em; 
+    color: #2E1572;
+    margin-bottom: 15px;
+    text-transform: uppercase; /* Para deixar em maiúsculas, como no design */
+}
+
+.detalhes-pessoais p {
+    font-family: 'Georgia', serif;
+    font-size: 1em;
+    line-height: 1.6; /* Espaçamento entre as linhas para melhor leitura */
+    color: #555;
+}
+
+/* 5. Responsividade básica (Media Queries) */
+/* Quando a tela for menor que 768px, as colunas empilham */
+
+@media (max-width: 768px) {
+    .perfil {
+        flex-direction: column; /* As colunas ficam uma em cima da outra */
+        padding: 20px; /* Reduz o padding em telas menores*/
+    }
+
+    .info-perfil,
+    .detalhes-pessoais {
+        min-width: unset; /* Remove a largura mínima para se adaptar melhor */
+        width: 100%; /* Ocupa a largura total */
+    }
+
+    .info-perfil {
+        margin-bottom: 30px; /* Espaçamento entre a info pessoal e os detalhes em um mobile */
+    }
+}
